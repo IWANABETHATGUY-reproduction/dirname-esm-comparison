@@ -1,0 +1,24 @@
+{
+  "name": "dirname-esm-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Default (no fix-plugin) behavior of mainstream bundlers for CJS __dirname/__filename when emitting ESM for Node (rolldown/rolldown#9719)",
+  "scripts": {
+    "build:rolldown": "node build/rolldown.mjs",
+    "build:esbuild": "node build/esbuild.mjs",
+    "build:rollup": "node build/rollup.mjs",
+    "build:webpack": "node build/webpack.mjs",
+    "build:bun": "bun build src/index.js --target node --format esm --outfile outputs/bun/index.mjs",
+    "build": "node build/all.mjs",
+    "run-all": "node run-all.mjs"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "esbuild": "^0.25.0",
+    "rolldown": "latest",
+    "rollup": "^4.0.0",
+    "webpack": "^5.95.0"
+  }
+}
